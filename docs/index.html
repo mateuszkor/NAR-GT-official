@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NAR-GT — watch a neural network solve a game</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <h2>NAR-GT — watch a neural network solve a game</h2>
+    <p class="sub">Pick a game below and watch the model refine its answer over 30 steps
+      until it reaches a Nash equilibrium: a pair of strategies where neither player can
+      do better by changing their own.</p>
+
+    <p class="links">
+      <a href="dissertation.pdf">📄 Dissertation (PDF)</a> &nbsp;·&nbsp;
+      <a href="presentation.pdf">🖥️ Presentation (PDF)</a> &nbsp;·&nbsp;
+      <a href="https://github.com/mateuszkor/NAR-GT-official">💻 Code on GitHub</a>
+    </p>
+
+    <!-- controls -->
+    <div class="card controls">
+      <div class="sidebar">
+        <div class="side-title">Game source</div>
+        <label class="radio"><input type="radio" name="src" value="preset" checked> Presets</label>
+        <label class="radio"><input type="radio" name="src" value="random"> Random examples</label>
+        <p class="note">Want to type in your own game? The full interactive
+          version with manual matrix entry runs locally — see the project README.</p>
+      </div>
+      <div class="content">
+        <label class="lbl">Choose a game</label>
+        <div class="row">
+          <select id="group-select"></select>
+          <select id="game-select"></select>
+          <button id="shuffle" class="btn" title="Jump to a random example">🎲 Shuffle</button>
+        </div>
+        <div id="status" class="status"></div>
+      </div>
+    </div>
+
+    <!-- step control -->
+    <div class="card step-bar">
+      <button id="play" class="btn play">Play</button>
+      <input id="step" type="range" min="1" max="30" value="30" step="1">
+      <span id="step-label" class="step-label">step 30 / 30</span>
+    </div>
+
+    <!-- figures -->
+    <div class="grid">
+      <div class="card">
+        <details><summary>ⓘ What does this show?</summary>
+          <div class="info">The two payoff matrices. G1 is Player 1's payoff and G2 is
+          Player 2's; entry (i, j) is the payoff when P1 plays action i and P2 plays
+          action j. The colour scale is centred at zero. For a zero-sum game G2 = -G1.</div>
+        </details>
+        <div id="g-payoff" class="plot"></div>
+      </div>
+      <div class="card">
+        <details><summary>ⓘ What does this show?</summary>
+          <div class="info">How likely each player is to pick each of their actions, at the
+          current step. Each player's bars add up to 1. As the model iterates these settle
+          towards a Nash equilibrium.</div>
+        </details>
+        <div id="g-strategy" class="plot"></div>
+      </div>
+      <div class="card span2">
+        <details><summary>ⓘ What does this show?</summary>
+          <div class="info">Which opponent actions the model is focusing on, at sampled
+          steps. Top row: how each of P1's actions looks at P2's actions; bottom row: P2
+          looking at P1. Brighter means more focus, and all panels share one colour scale.
+          Columns fill in as the computation reaches each step, with the current step
+          highlighted. The model learns on its own to focus on the actions that matter at
+          equilibrium, without being told to.</div>
+        </details>
+        <div id="g-attention" class="plot"></div>
+      </div>
+      <div class="card">
+        <details><summary>ⓘ What does this show?</summary>
+          <div class="info">Each line is the chance of playing one action, traced across all
+          30 steps (P1 solid, P2 dashed). It grows up to the current step (dotted line), so
+          you can see when the model settles on its answer.</div>
+        </details>
+        <div id="g-trajectory" class="plot"></div>
+      </div>
+      <div class="card">
+        <details><summary>ⓘ What does this show?</summary>
+          <div class="info">A 2D snapshot of the model's internal state for each action,
+          compressed down to a plane so the path is visible. Circles are P1's actions,
+          triangles are P2's. Each path grows as the steps advance, and settled actions
+          gather into clusters.</div>
+        </details>
+        <div id="g-pca" class="plot"></div>
+      </div>
+      <div class="card span2">
+        <details><summary>ⓘ What does this show?</summary>
+          <div class="info">The Nash gap (how exploitable the strategy is) at each step, on a
+          log scale. Lower is better and 0 is an exact equilibrium. The marker tracks the
+          current step, so you can watch the gap fall as the model iterates.</div>
+        </details>
+        <div id="g-gap" class="plot"></div>
+      </div>
+    </div>
+
+    <p class="foot">NAR-GT: Neural Algorithmic Reasoning for Nash Equilibrium. Trajectories
+      are precomputed; the model is a self-supervised recurrent graph network trained on
+      5-action games.</p>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

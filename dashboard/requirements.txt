@@ -1,0 +1,8 @@
+# Runtime dependencies for the local interactive dashboard (dashboard/app.py).
+# Lighter than the full research stack in ../requirements.txt.
+numpy
+torch
+torch-geometric
+scikit-learn
+dash
+plotly

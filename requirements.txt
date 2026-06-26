@@ -1,0 +1,14 @@
+numpy
+torch
+torchvision
+torchaudio
+torch-geometric
+nashpy
+stable-baselines3
+gymnasium
+wandb
+tqdm
+optuna
+matplotlib
+pandas
+scikit-learn

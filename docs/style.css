@@ -1,0 +1,70 @@
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f6f7f9;
+  margin: 0;
+  color: #1a1a1a;
+}
+.wrap { max-width: 1400px; margin: 0 auto; padding: 16px; }
+h2 { margin-bottom: 4px; }
+.sub { color: #555; margin-top: 0; max-width: 820px; }
+.links { margin-top: -4px; font-size: 14px; }
+.links a { color: #1f3a93; text-decoration: none; font-weight: 600; }
+.links a:hover { text-decoration: underline; }
+.card {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  padding: 8px;
+  margin-bottom: 12px;
+}
+
+/* controls */
+.controls { display: flex; align-items: stretch; padding: 0; }
+.sidebar {
+  width: 220px; flex-shrink: 0; padding: 14px 16px;
+  border-right: 1px solid #e6e7ea; background: #fbfbfc;
+  border-radius: 6px 0 0 6px;
+}
+.side-title { font-weight: 700; margin-bottom: 12px; }
+.radio { display: block; margin-bottom: 10px; cursor: pointer; }
+.note { color: #888; font-size: 12px; margin-top: 16px; line-height: 1.5; }
+.content { flex: 1; padding: 14px 18px; }
+.lbl { display: block; font-weight: 600; margin-bottom: 6px; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+select {
+  padding: 6px 8px; border: 1px solid #cfd2d6; border-radius: 5px;
+  background: white; font-size: 14px; min-width: 150px;
+}
+#game-select { min-width: 110px; }
+.btn {
+  padding: 6px 12px; border: 1px solid #cfd2d6; border-radius: 5px;
+  background: white; cursor: pointer; font-size: 13px;
+}
+.btn:hover { background: #f0f1f3; }
+.status { margin-top: 12px; font-weight: 600; color: #333; }
+
+/* step bar */
+.step-bar { display: flex; gap: 16px; align-items: center; }
+.play { width: 80px; background: #1f3a93; color: white; border-color: #1f3a93; font-weight: 600; }
+.play:hover { background: #18306f; }
+#step { flex: 1; }
+.step-label { font-variant-numeric: tabular-nums; color: #444; min-width: 96px; }
+
+/* figures grid */
+.grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.span2 { grid-column: 1 / span 2; }
+.plot { width: 100%; }
+details { margin-bottom: 4px; }
+summary { cursor: pointer; color: #1f3a93; font-size: 12px; font-weight: 600; }
+.info { color: #555; font-size: 12px; margin-top: 6px; line-height: 1.5; }
+.foot { color: #999; font-size: 12px; margin-top: 16px; }
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; }
+  .span2 { grid-column: auto; }
+  .controls { flex-direction: column; }
+  .sidebar { width: auto; border-right: none; border-bottom: 1px solid #e6e7ea; }
+}
