@@ -24,7 +24,7 @@ recurrent steps. The panels show, at each step, the predicted strategies, where
 the model is paying attention, its internal state, and how far the current
 strategy is from a true equilibrium (the Nash gap).
 
-- The **online version** (link above) is fully static — it runs precomputed
+- The **online version** (link above) is fully static. It runs precomputed
   trajectories with Plotly.js, hosted free on GitHub Pages.
 - The **local version** (`dashboard/app.py`) runs the model live and adds manual
   matrix entry, so you can type in any game and watch it being solved.
